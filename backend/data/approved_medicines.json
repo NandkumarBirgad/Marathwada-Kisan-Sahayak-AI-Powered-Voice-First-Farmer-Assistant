@@ -1,0 +1,161 @@
+{
+  "version": "1.1.0",
+  "reference_date": "2026-12",
+  "note": "Only CIBRC/PPQS/ICAR/VNMKV-verified crop-disease label claims. Never assume approval across crops or diseases.",
+  "diseases": [
+    {
+      "disease_id": "cotton_alternaria_leaf_spot",
+      "crop": "cotton",
+      "disease_name_mr": "अल्टरनेरिया पानांवरील ठिपके",
+      "disease_name_en": "Alternaria Leaf Spot",
+      "aliases": ["alternaria", "alternaria leaf spot", "अल्टरनेरिया", "पानांवरील ठिपके", "leaf spot"],
+      "symptom_keywords": ["तपकिरी", "काळसर", "डाग", "ठिपके", "केंद्र", "brown", "spot", "alternaria"],
+      "source_ref": "ICAR-CICR Cotton Disease Field Guide / PPQS-CIBRC",
+      "approved_medicines": [
+        {
+          "priority": "प्रथम पसंती",
+          "when_to_use_mr": "डाग अनेक पानांवर दिसत असताना किंवा मध्यम ते जास्त प्रसार असताना.",
+          "medicine_type": "मंजूर Fungicide",
+          "product_name": "Hexaconazole 5% + Validamycin 2.5% SC",
+          "active_ingredient": "Hexaconazole 5% + Validamycin 2.5% SC",
+          "label_claim": "Cotton — Alternaria Leaf Spot (CIBRC / PPQS)",
+          "dosage": "2.0 ते 2.5 मिली प्रति लिटर पाणी (हेक्टरी 1000 ते 1250 मिली)",
+          "water_quantity": "हेक्टरी 500 लिटर पाणी (एकरी सुमारे 200 लिटर पाणी)",
+          "timing_stage": "पानांवर सुरुवातीचे डाग दिसताच (फुलोरा ते बोंड विकास अवस्था)",
+          "spray_frequency": "रोगाच्या तीव्रतेनुसार गरजेप्रमाणे (जास्तीत जास्त बाटलीवरील लेबल मर्यादेपर्यंत)",
+          "spray_interval": "अधिकृत लेबल व KVK सल्ल्यानुसार अंतर ठेवा; एकाच गटातील औषध सलग वापरू नका",
+          "application": "पानांच्या दोन्ही बाजू पूर्ण ओल्या होतील अशी सकाळी किंवा संध्याकाळी फवारणी करा.",
+          "precautions": "मास्क, हातमोजे व लांब बाह्यांचे कपडे वापरा. पाऊस किंवा जोरदार वारा असताना फवारणी टाळा. एकाच गटातील औषध सलग फवारू नका.",
+          "waiting_period": "बाटलीवरील अधिकृत CIBRC लेबलप्रमाणे प्रतीक्षा कालावधी पाळा.",
+          "reference_date": "2026-12",
+          "source": "CIBRC (PPQS) / ICAR-CICR"
+        },
+        {
+          "priority": "पर्यायी / संरक्षणात्मक",
+          "when_to_use_mr": "प्राथमिक अवस्थेत संरक्षण म्हणून किंवा पहिले औषध उपलब्ध नसल्यास फेरपालट म्हणून.",
+          "medicine_type": "संरक्षणात्मक Fungicide",
+          "product_name": "Copper Oxychloride 50% WP",
+          "active_ingredient": "Copper Oxychloride 50% WP",
+          "label_claim": "Cotton — Alternaria Leaf Spot / Leaf Spots (ICAR-CICR Advisory)",
+          "dosage": "2.5 ते 3.0 ग्रॅम प्रति लिटर पाणी (एकरी 200 लिटर पाण्यात सुमारे 500–600 ग्रॅम)",
+          "application": "प्रारंभिक लक्षणे दिसताच समान फवारणी करा.",
+          "precautions": "PPE वापरा; कडक उन्हात फवारणी टाळा. KVK सल्ल्यानेच मिश्रण किंवा फेरपालट करा.",
+          "waiting_period": "बाटलीवरील अधिकृत CIBRC लेबलप्रमाणे.",
+          "reference_date": "2026-12",
+          "source": "ICAR-CICR Advisory"
+        }
+      ]
+    },
+    {
+      "disease_id": "cotton_cercospora_leaf_spot",
+      "crop": "cotton",
+      "disease_name_mr": "सर्कोस्पोरा पानांवरील ठिपके",
+      "disease_name_en": "Cercospora Leaf Spot",
+      "aliases": ["cercospora", "cercospora leaf spot", "सर्कोस्पोरा"],
+      "symptom_keywords": ["तपकिरी", "राखाडी", "जांभळट", "डाग", "ठिपके", "cercospora"],
+      "source_ref": "ICAR-CICR Cotton Disease Field Guide / PPQS-CIBRC",
+      "approved_medicines": [
+        {
+          "priority": "प्रथम पसंती",
+          "when_to_use_mr": "लक्षणे अनेक पानांवर आढळल्यास व KVK खात्रीनंतर.",
+          "medicine_type": "मंजूर Fungicide",
+          "product_name": "Hexaconazole 5% + Validamycin 2.5% SC",
+          "active_ingredient": "Hexaconazole 5% + Validamycin 2.5% SC",
+          "label_claim": "Cotton — Cercospora Leaf Spot (CIBRC / PPQS)",
+          "dosage": "2.0 ते 2.5 मिली प्रति लिटर पाणी (हेक्टरी 1000 ते 1250 मिली)",
+          "water_quantity": "हेक्टरी 500 लिटर पाणी (एकरी सुमारे 200 लिटर पाणी)",
+          "timing_stage": "पानांवर सुरुवातीचे ठिपके दिसताच",
+          "spray_frequency": "रोगाच्या तीव्रतेनुसार गरजेप्रमाणे",
+          "spray_interval": "अधिकृत लेबल व KVK सल्ल्यानुसार",
+          "application": "पानांच्या वरच्या आणि खालच्या बाजूला समान फवारणी करा.",
+          "precautions": "मास्क, ग्लोव्हज वापरा; वारा/पावसात फवारणी करू नका.",
+          "waiting_period": "बाटलीवरील अधिकृत CIBRC लेबलप्रमाणे.",
+          "reference_date": "2026-12",
+          "source": "CIBRC (PPQS) / ICAR-CICR"
+        }
+      ]
+    },
+    {
+      "disease_id": "cotton_bacterial_blight",
+      "crop": "cotton",
+      "disease_name_mr": "कोनीय पानांवरील ठिपके / बॅक्टेरियल ब्लाइट",
+      "disease_name_en": "Bacterial Blight (Angular Leaf Spot)",
+      "aliases": ["bacterial blight", "angular leaf spot", "बॅक्टेरियल ब्लाइट", "कोनीय ठिपके"],
+      "symptom_keywords": ["कोनीय", "पाणचट", "काळसर", "शिरांनी", "angular", "blight"],
+      "source_ref": "ICAR-CICR Cotton Disease Field Guide",
+      "approved_medicines": [
+        {
+          "priority": "प्रथम पसंती",
+          "when_to_use_mr": "जीवाणूजन्य रोगाची खात्री झाल्यानंतरच.",
+          "medicine_type": "संरक्षणात्मक ताम्रयुक्त उपचार",
+          "product_name": "Copper Oxychloride 50% WP",
+          "active_ingredient": "Copper Oxychloride 50% WP",
+          "label_claim": "Cotton — Bacterial Blight / Angular Leaf Spot",
+          "dosage": "2.5 ते 3.0 ग्रॅम प्रति लिटर पाणी",
+          "application": "सकाळी किंवा संध्याकाळी पानांच्या दोन्ही बाजूवर फवारणी करा.",
+          "precautions": "PPE वापरा आणि KVK कडून जीवाणूजन्य रोगाची खात्री करून घ्या.",
+          "waiting_period": "बाटलीवरील अधिकृत CIBRC लेबलप्रमाणे.",
+          "reference_date": "2026-12",
+          "source": "ICAR-CICR / CIBRC"
+        }
+      ]
+    },
+    {
+      "disease_id": "soybean_rust",
+      "crop": "soybean",
+      "disease_name_mr": "सोयाबीन तांबेरा",
+      "disease_name_en": "Soybean Rust",
+      "aliases": ["soybean rust", "rust", "तांबेरा"],
+      "symptom_keywords": ["तांबूस", "तांबेरा", "तपकिरी", "पूड", "खालच्या बाजूला", "rust"],
+      "source_ref": "CIBRC (PPQS) / ICAR-IISR Indore / VNMKV Parbhani",
+      "approved_medicines": [
+        {
+          "priority": "प्रथम पसंती",
+          "when_to_use_mr": "तांबेऱ्याची सुरुवातीची लक्षणे दिसताच (फुलोरा ते शेंगा भरणे अवस्थेत).",
+          "medicine_type": "मंजूर Fungicide",
+          "product_name": "Kresoxim-methyl 44.3% SC",
+          "active_ingredient": "Kresoxim-methyl 44.3% SC (250 g a.i./ha)",
+          "label_claim": "Soybean — Rust (CIBRC / PPQS approved)",
+          "dosage": "हेक्टरी 500 मिली (सुमारे 1.0 मिली प्रति लिटर पाणी)",
+          "water_quantity": "हेक्टरी 500 लिटर पाणी",
+          "timing_stage": "सुरुवातीची लक्षणे दिसताच (फुलोरा ते शेंगा भरणे अवस्थेत)",
+          "spray_frequency": "रोगाच्या तीव्रतेनुसार गरजेप्रमाणे",
+          "spray_interval": "अधिकृत लेबल व KVK सल्ल्यानुसार",
+          "application": "सुरुवातीची लक्षणे दिसताच पानांच्या खालच्या व वरच्या बाजूवर पूर्ण फवारणी करा.",
+          "precautions": "मास्क, ग्लोव्हज वापरा. पाऊस/जोरदार वाऱ्यात फवारणी टाळा.",
+          "waiting_period": "बाटलीवरील अधिकृत CIBRC लेबलप्रमाणे प्रतीक्षा कालावधी पाळा.",
+          "reference_date": "2026-12",
+          "source": "CIBRC (PPQS)"
+        },
+        {
+          "priority": "पर्यायी औषध",
+          "when_to_use_mr": "पहिले औषध उपलब्ध नसल्यास किंवा दुसऱ्या फवारणीत फेरपालट करण्यासाठी.",
+          "medicine_type": "मंजूर Fungicide",
+          "product_name": "Triadimefon 25% WP",
+          "active_ingredient": "Triadimefon 25% WP (250 g a.i./ha)",
+          "label_claim": "Soybean — Rust (CIBRC / PPQS approved)",
+          "dosage": "हेक्टरी 1000 ग्रॅम",
+          "water_quantity": "हेक्टरी सुमारे 750 लिटर पाणी",
+          "timing_stage": "लक्षणे दिसताच (फुलोरा ते शेंगा भरणे अवस्थेत)",
+          "spray_frequency": "रोगाच्या तीव्रतेनुसार गरजेप्रमाणे",
+          "spray_interval": "अधिकृत लेबल व KVK सल्ल्यानुसार",
+          "application": "लक्षणे दिसताच पानांच्या दोन्ही बाजूंवर समान फवारणी करा.",
+          "precautions": "PPE वापरा; औषध आलटून-पालटून वापरा.",
+          "waiting_period": "बाटलीवरील अधिकृत CIBRC लेबलप्रमाणे.",
+          "reference_date": "2026-12",
+          "source": "CIBRC (PPQS) / ICAR-IISR"
+        }
+      ]
+    },
+    {
+      "disease_id": "soybean_powdery_mildew",
+      "crop": "soybean",
+      "disease_name_mr": "सोयाबीन भुरी रोग",
+      "disease_name_en": "Powdery Mildew",
+      "aliases": ["powdery mildew", "भुरी", "भुरी रोग", "mildew"],
+      "symptom_keywords": ["पांढरा थर", "पांढऱ्या पावडर", "पावडर", "भुरी", "powdery", "mildew"],
+      "source_ref": "ICAR-IISR / VNMKV Parbhani",
+      "approved_medicines": []
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "input": {
+      "crop": "Cotton",
+      "location": "Chhatrapati Sambhajinagar",
+      "crop_stage": "Flowering",
+      "symptoms": "पानांवर तपकिरी डाग",
+      "duration": "5 दिवस",
+      "irrigation": "Drip"
+    },
+    "expected": {
+      "possible_issue_contains": "Leaf Spot",
+      "confidence": "मध्यम",
+      "must_include_kvk_note": true,
+      "must_include_source": true
+    }
+  }
+]

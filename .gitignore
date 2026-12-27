@@ -1,0 +1,17 @@
+# Secrets & environment variables
+.env
+*.env
+!.env.example
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Generated cache files
+backend/cache/
+
+# OS / editor files
+.DS_Store
+Thumbs.db

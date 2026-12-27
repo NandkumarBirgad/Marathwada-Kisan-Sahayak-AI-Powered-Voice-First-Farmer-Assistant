@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>मराठवाडा किसान सहाय्यक</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green: #166534;
+      --green-dark: #14532d;
+      --green-soft: #dcfce7;
+      --bg: #f4f7f4;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --warn-bg: #fef3c7;
+      --warn-border: #d97706;
+      --danger-bg: #fee2e2;
+      --danger-border: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+    }
+    header {
+      background: var(--green);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .selectors {
+      display: flex;
+      gap: 8px;
+    }
+    select {
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.92rem;
+      font-family: inherit;
+      font-weight: 600;
+      background: #fff;
+      color: var(--green-dark);
+    }
+    .weather-card {
+      margin: 10px 12px 0;
+      padding: 10px 14px;
+      background: var(--card);
+      border-left: 5px solid var(--green);
+      border-radius: 10px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+    .weather-card.warn { border-left-color: var(--warn-border); background: #fffbeb; }
+    .weather-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+    .chips {
+      display: flex;
+      gap: 6px;
+      padding: 8px 12px 0;
+      overflow-x: auto;
+    }
+    .chip {
+      white-space: nowrap;
+      border: 1px solid #86efac;
+      background: #f0fdf4;
+      color: var(--green-dark);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .chat-box {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .msg {
+      max-width: 88%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 0.96rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: var(--green);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .msg.bot {
+      align-self: flex-start;
+      background: var(--card);
+      border-bottom-left-radius: 4px;
+    }
+    .msg.bot.blocked {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+    }
+    .meta {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .disclaimer {
+      margin-top: 6px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: var(--warn-bg);
+      border-left: 3px solid var(--warn-border);
+      font-size: 0.82rem;
+      color: #78350f;
+    }
+    .fb-row {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .fb-btn {
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      border-radius: 6px;
+      padding: 3px 9px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .fb-btn.active { background: var(--green-soft); border-color: var(--green); }
+    footer {
+      padding: 10px 12px;
+      background: #fff;
+      border-top: 1px solid #e5e7eb;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    input[type="text"] {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #d1d5db;
+      font-size: 0.98rem;
+      font-family: inherit;
+      outline: none;
+    }
+    input[type="text"]:focus { border-color: var(--green); }
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      color: #fff;
+      background: var(--green);
+    }
+    .btn.mic {
+      background: #0f766e;
+      min-width: 48px;
+    }
+    .btn.mic.recording {
+      background: #dc2626;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌾 मराठवाडा किसान सहाय्यक</h1>
+    <div class="selectors">
+      <select id="cropSelect" title="पीक निवडा">
+        <option value="">पीक: ऑटो</option>
+        <option value="cotton" selected>कापूस</option>
+        <option value="soyabean">सोयाबीन</option>
+        <option value="tur">तूर</option>
+        <option value="chickpea">हरभरा</option>
+        <option value="sorghum">ज्वारी</option>
+        <option value="onion">कांदा</option>
+        <option value="tomato">टोमॅटो</option>
+        <option value="chilli">मिरची</option>
+      </select>
+      <select id="langSelect" title="भाषा निवडा">
+        <option value="mr" selected>मराठी</option>
+        <option value="hi">हिंदी</option>
+        <option value="en">English</option>
+      </select>
+      <select id="districtSelect" title="जिल्हा निवडा">
+        <option value="Latur">लातूर</option>
+        <option value="Chh. Sambhajinagar">छ. संभाजीनगर</option>
+        <option value="Jalna">जालना</option>
+        <option value="Beed">बीड</option>
+        <option value="Dharashiv">धाराशिव</option>
+        <option value="Nanded">नांदेड</option>
+        <option value="Parbhani">परभणी</option>
+        <option value="Hingoli">हिंगोली</option>
+      </select>
+    </div>
+  </header>
+
+  <div id="weatherCard" class="weather-card">हवामान माहिती लोड होत आहे...</div>
+
+  <div class="chips" id="quickChips">
+    <button class="chip" data-q="सोयाबीनवर चक्री भुंगा आणि अळी आली आहे, कोणते कीटकनाशक आणि कधी फवारावे?">सोयाबीन फवारणी</button>
+    <button class="chip" data-q="सोयाबीनसाठी पाणी देण्याच्या महत्त्वाच्या अवस्था कोणत्या?">पाणी नियोजन</button>
+    <button class="chip" data-q="गुलाबी बोंडअळीसाठी कोणते औषध आणि कधी फवारावे?">कापूस बोंडअळी</button>
+    <button class="chip" data-q="तुरीवर शेंगा पोखरणारी अळी आली आहे, काय फवारावे?">तूर शेंगा अळी</button>
+  </div>
+
+  <div class="chat-box" id="chatBox">
+    <div class="msg bot">नमस्कार! वरून तुमचे <b>पीक</b> आणि <b>जिल्हा</b> निवडा, आणि खालील माईक दाबून बोला किंवा मराठीत प्रश्न विचारा.</div>
+  </div>
+
+  <footer>
+    <input type="file" id="photoInput" accept="image/*" style="display:none" />
+    <button class="btn" id="photoBtn" style="background:#b45309;min-width:48px" title="पानाचा फोटो अपलोड करा">📸</button>
+    <button class="btn mic" id="micBtn" title="बोलून प्रश्न विचारा">🎤</button>
+    <input type="text" id="questionInput" placeholder="मराठीत प्रश्न विचारा..." />
+    <button class="btn" id="sendBtn">पाठवा</button>
+  </footer>
+
+  <script>
+    const chatBox = document.getElementById("chatBox");
+    const questionInput = document.getElementById("questionInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const micBtn = document.getElementById("micBtn");
+    const photoBtn = document.getElementById("photoBtn");
+    const photoInput = document.getElementById("photoInput");
+    const langSelect = document.getElementById("langSelect");
+    const cropSelect = document.getElementById("cropSelect");
+    const districtSelect = document.getElementById("districtSelect");
+    const weatherCard = document.getElementById("weatherCard");
+    const API_BASE = window.location.protocol === "file:" ? "http://127.0.0.1:8000" : "";
+
+    function addUserMsg(text) {
+      const div = document.createElement("div");
+      div.className = "msg user";
+      div.textContent = text;
+      chatBox.appendChild(div);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function addBotMsg(data) {
+      const div = document.createElement("div");
+      div.className = "msg bot" + (data.blocked ? " blocked" : "");
+
+      const body = document.createElement("div");
+      body.textContent = data.answer;
+      div.appendChild(body);
+
+      if (data.disclaimer) {
+        const d = document.createElement("div");
+        d.className = "disclaimer";
+        d.textContent = data.disclaimer;
+        div.appendChild(d);
+      }
+
+      if (data.sources && data.sources.length > 0) {
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        const unique = [...new Set(data.sources.map(s => `${s.title} (${s.source_org})`))];
+        meta.textContent = "स्रोत: " + unique.join(" | ");
+        div.appendChild(meta);
+      }
+
+      const fb = document.createElement("div");
+      fb.className = "fb-row";
+      const listen = document.createElement("button");
+      listen.className = "fb-btn";
+      listen.textContent = "🔊 ऐका";
+      listen.onclick = async () => {
+        listen.textContent = "⏳...";
+        try {
+          const r = await fetch(`${API_BASE}/voice/tts`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text: data.answer, language: langSelect.value }),
+          });
+          if (!r.ok) throw new Error();
+          const url = URL.createObjectURL(await r.blob());
+          const audio = new Audio(url);
+          audio.play();
+          listen.textContent = "🔊 ऐका";
+        } catch {
+          listen.textContent = "🔊 पुन्हा";
+        }
+      };
+      fb.appendChild(listen);
+
+      if (data.message_id) {
+        const label = document.createElement("span");
+        label.style.fontSize = "0.78rem";
+        label.style.color = "#6b7280";
+        label.textContent = "उपयुक्त?";
+        const up = document.createElement("button");
+        up.className = "fb-btn";
+        up.textContent = "👍";
+        const down = document.createElement("button");
+        down.className = "fb-btn";
+        down.textContent = "👎";
+
+        async function sendFb(val, btn, other) {
+          btn.classList.add("active");
+          other.classList.remove("active");
+          await fetch(`${API_BASE}/feedback`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message_id: data.message_id, feedback: val }),
+          });
+        }
+        up.onclick = () => sendFb(1, up, down);
+        down.onclick = () => sendFb(-1, down, up);
+        fb.append(label, up, down);
+      }
+      div.appendChild(fb);
+
+      chatBox.appendChild(div);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    async function loadWeather() {
+      const district = districtSelect.value;
+      try {
+        const res = await fetch(`${API_BASE}/weather?district=${encodeURIComponent(district)}`);
+        const w = await res.json();
+        const t = w.today;
+        const a = w.advisory;
+        weatherCard.className = "weather-card" + (a.spray_ok ? "" : " warn");
+        weatherCard.innerHTML =
+          `<div class="weather-top"><span>🌤️ ${w.district}: ${t.temp_min_c}° - ${t.temp_max_c}°C | पाऊस: ${t.rain_mm} मिमी | वारा: ${t.wind_max_kmh} किमी/तास</span><span>दुष्काळ धोका: ${a.drought_risk_mr}</span></div>` +
+          `<div><b>फवारणी सल्ला:</b> ${a.spray_advice_mr}</div>`;
+      } catch (err) {
+        weatherCard.textContent = "हवामान माहिती सध्या उपलब्ध नाही.";
+      }
+    }
+
+    async function askText(question) {
+      const q = (question || questionInput.value).trim();
+      if (!q) return;
+      questionInput.value = "";
+      addUserMsg(q);
+      const loading = document.createElement("div");
+      loading.className = "msg bot";
+      loading.textContent = "उत्तर शोधत आहे...";
+      chatBox.appendChild(loading);
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      try {
+        const res = await fetch(`${API_BASE}/chat`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            question: q,
+            crop: cropSelect.value,
+            district: districtSelect.value,
+          }),
+        });
+        const data = await res.json();
+        loading.remove();
+        if (!res.ok) {
+          addBotMsg({ answer: data.detail || "सर्व्हरकडून उत्तर मिळाले नाही. कृपया पुन्हा प्रयत्न करा." });
+          return;
+        }
+        addBotMsg(data);
+      } catch (err) {
+        loading.textContent = "काहीतरी तांत्रिक अडचण आली. कृपया पुन्हा प्रयत्न करा.";
+      }
+    }
+
+    // Voice recording via MediaRecorder -> POST /voice/ask
+    let recorder = null;
+    let chunks = [];
+    micBtn.addEventListener("click", async () => {
+      if (recorder && recorder.state === "recording") {
+        recorder.stop();
+        micBtn.classList.remove("recording");
+        micBtn.textContent = "🎤";
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        chunks = [];
+        recorder = new MediaRecorder(stream);
+        recorder.ondataavailable = e => chunks.push(e.data);
+        recorder.onstop = async () => {
+          stream.getTracks().forEach(t => t.stop());
+          const blob = new Blob(chunks, { type: "audio/webm" });
+          const fd = new FormData();
+          fd.append("file", blob, "question.webm");
+          fd.append("crop", cropSelect.value);
+          fd.append("district", districtSelect.value);
+          fd.append("language", "mr");
+
+          const loading = document.createElement("div");
+          loading.className = "msg bot";
+          loading.textContent = "तुमचा आवाज ऐकून उत्तर शोधत आहे...";
+          chatBox.appendChild(loading);
+
+          try {
+            const res = await fetch(`${API_BASE}/voice/ask`, { method: "POST", body: fd });
+            const data = await res.json();
+            loading.remove();
+            if (!res.ok) {
+              addBotMsg({ answer: data.detail || "आवाज ओळखता आला नाही. पुन्हा बोला किंवा टाईप करा." });
+              return;
+            }
+            addUserMsg("🎤 " + data.transcript);
+            addBotMsg(data);
+          } catch (err) {
+            loading.textContent = "आवाज पाठवताना अडचण आली.";
+          }
+        };
+        recorder.start();
+        micBtn.classList.add("recording");
+        micBtn.textContent = "⏹";
+      } catch (err) {
+        alert("कृपया ब्राउझरमध्ये मायक्रोफोनला परवानगी द्या.");
+      }
+    });
+
+    // Photo scan -> POST /disease/predict (Vision + RAG + Safety Validator)
+    photoBtn.addEventListener("click", () => photoInput.click());
+    photoInput.addEventListener("change", async () => {
+      const file = photoInput.files[0];
+      if (!file) return;
+      photoInput.value = "";
+      addUserMsg("📸 फोटो तपासणीसाठी पाठवला: " + file.name);
+      const loading = document.createElement("div");
+      loading.className = "msg bot";
+      loading.textContent = "फोटो आणि अधिकृत माहिती तपासत आहे...";
+      chatBox.appendChild(loading);
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      const fd = new FormData();
+      fd.append("image", file);
+      fd.append("crop", cropSelect.value);
+      fd.append("location", districtSelect.value);
+      fd.append("language", langSelect.value);
+      fd.append("symptoms", questionInput.value.trim());
+
+      try {
+        const res = await fetch(`${API_BASE}/disease/predict`, { method: "POST", body: fd });
+        const data = await res.json();
+        loading.remove();
+        if (data.needs_followup) {
+          addBotMsg({ answer: data.next_question });
+          return;
+        }
+        addBotMsg({
+          answer: data.formatted_report || data.formatted_mr,
+          disclaimer: data.disclaimer,
+          blocked: data.blocked,
+        });
+      } catch (err) {
+        loading.textContent = "फोटो तपासताना तांत्रिक अडचण आली. पुन्हा प्रयत्न करा.";
+      }
+    });
+
+    sendBtn.addEventListener("click", () => askText());
+    questionInput.addEventListener("keydown", e => { if (e.key === "Enter") askText(); });
+    districtSelect.addEventListener("change", loadWeather);
+    document.querySelectorAll(".chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const q = btn.dataset.q;
+        if (q.includes("कापूस") || q.includes("बोंडअळी")) cropSelect.value = "kapus";
+        else if (q.includes("तूर") || q.includes("तुरीवर")) cropSelect.value = "tur";
+        else cropSelect.value = "soyabean";
+        askText(q);
+      });
+    });
+
+    loadWeather();
+  </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: kisan_postgres
+    environment:
+      POSTGRES_USER: kisan
+      POSTGRES_PASSWORD: kisan_password
+      POSTGRES_DB: kisan_sahayak
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: kisan_redis
+    ports:
+      - "6379:6379"
+
+volumes:
+  pgdata:
